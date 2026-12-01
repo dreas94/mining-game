@@ -4,6 +4,7 @@
 
 [node name="Node2D" type="Node2D" unique_id=651063865 node_paths=PackedStringArray("area_2d", "_collision_polygon", "_sprite")]
 script = ExtResource("1_4qudq")
+info = null
 polygon = PackedVector2Array()
 area_2d = NodePath("Area2D")
 _collision_polygon = NodePath("Area2D/CollisionPolygon2D")

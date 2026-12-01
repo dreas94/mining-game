@@ -34,8 +34,10 @@ func _on_unlock_added(unlock_id: String) -> void:
 		iIdentityButton.new(_legs_vbox_container, template.name, template.get_body_part_id())
 
 
-func _on_unlock_toggled(_unlock_id: String, previous_unlock_id: String) -> void:
+func _on_unlock_toggled(_unlock_id: String, previous_unlock_id: String, value: bool) -> void:
 	if previous_unlock_id == "":
+		return
+	if not value:
 		return
 	var template: BodyPartTemplate = Content.get_unlock_template(previous_unlock_id)
 	if template is HeadTemplate:

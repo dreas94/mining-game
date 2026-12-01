@@ -18,6 +18,7 @@ abandoned_house = NodePath("AbandonedHouse")
 identity_house = NodePath("IdentityHouse")
 
 [node name="CanvasModulate2" type="CanvasModulate" parent="." unique_id=1408283903]
+visible = false
 color = Color(0.02, 0.02, 0.02, 1)
 
 [node name="ArrowSignHole" type="Sprite2D" parent="." unique_id=1037073051]
@@ -62,6 +63,7 @@ shape = SubResource("RectangleShape2D_iiie7")
 
 [node name="AbandonedHouse" parent="." unique_id=1209861155 instance=ExtResource("4_q7mhv")]
 position = Vector2(-107, -14.5)
+info = "Press E to Interact"
 sprite_texture = ExtResource("5_rghun")
 polygon = PackedVector2Array(-21, -8, -21, 15, 21, 15, 21, -8, 9, -14, -9, -14)
 
@@ -73,6 +75,7 @@ base_scale = 0.15
 [node name="IdentityHouse" parent="." unique_id=378056895 instance=ExtResource("4_q7mhv")]
 modulate = Color(0.324219, 0.324219, 0.324219, 1)
 position = Vector2(-299, -14.5)
+info = ""
 sprite_texture = ExtResource("5_rghun")
 polygon = PackedVector2Array(-21, -8, -21, 15, 21, 15, 21, -8, 9, -14, -9, -14)
 

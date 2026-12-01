@@ -1,9 +1,9 @@
 @tool
 class_name iBuilding
 extends Node2D
-signal player_entered
-signal player_exited
+signal toggle_building
 
+@export var info: String
 @export var sprite_texture: Texture2D:
 	set(new_texture):
 		_sprite_texture = new_texture
@@ -19,6 +19,8 @@ signal player_exited
 @export var _collision_polygon: CollisionPolygon2D
 @export var _sprite: Sprite2D
 
+var player_in_area: bool = false
+
 
 var _sprite_texture: Texture2D:
 	set(new_texture):
@@ -31,15 +33,27 @@ func _ready() -> void:
 	_sprite.texture = sprite_texture
 
 
+func _input(event: InputEvent) -> void:
+	if not player_in_area:
+		return
+	if not event.is_action_pressed("interact"):
+		return
+	
+	toggle_building.emit()
+	
+
+
 func _on_body_entered_area_2d(body: Node2D) -> void:
 	if not body is iPlayer:
 		return
 	
-	player_entered.emit()
+	body.interaction_label.visible = true
+	player_in_area = true
 
 
 func _on_body_exited_area_2d(body: Node2D) -> void:
 	if not body is iPlayer:
 		return
 	
-	player_exited.emit()
+	body.interaction_label.visible = false
+	player_in_area = false

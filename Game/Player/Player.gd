@@ -3,6 +3,7 @@ extends CharacterBody2D
 @warning_ignore("unused_signal")
 signal mine_attempt_by_local_position(damage: int, local_position: Vector2)
 
+@export var interaction_label: Label
 @export var animation_player: AnimationPlayer
 @export var wisp_sprite: Sprite2D
 @export var character_sprite: Node2D
@@ -15,6 +16,7 @@ signal mine_attempt_by_local_position(damage: int, local_position: Vector2)
 @export var gravity: float = 400.0
 @export var body: iBody
 
+var _mining_pda: MiningPDA = MiningPDA.new(self)
 var _pda: PlayerPDA = PlayerPDA.new(self)
 var alive: BoolAttribute = BoolAttribute.new(true)
 var last_tile_grid_pos_ray_casted: Vector2i = Vector2i.MAX
@@ -71,6 +73,8 @@ var jump_height: float:
 
 
 func _ready() -> void:
+	interaction_label.visible = false
+	_mining_pda.push_state_to_stack(MiningPDAIdleState.new())
 	_pda.push_state_to_stack(PlayerPDAIdleState.new())
 	light.base_scale = remap(Health.current, 0.0, Health.INITIAL, 0.0, 0.5)
 	light.scale_range = remap(Health.current, 0.0, Health.INITIAL, 0.0, 0.2)
@@ -90,6 +94,7 @@ func _physics_process(delta: float) -> void:
 		
 	move_direction = int(Input.is_action_pressed("move_right")) - int(Input.is_action_pressed("move_left"))
 	_handle_ray_cast()
+	_mining_pda.physics_update(delta)
 	_pda.physics_update(delta)
 
 
@@ -132,7 +137,7 @@ func _handle_ray_cast() -> void:
 		return
 	
 	## FIX THIS FUTURE ANDREAS
-	if body.arms._pda.state_stack[-1] is ArmPDASwingState:
+	if _mining_pda.state_stack[-1] is MiningPDASwingState:
 		return
 	
 	var previous_tile: Tile = Mines.tile_handler.get_tile_in_grid_position(last_tile_grid_pos_ray_casted)

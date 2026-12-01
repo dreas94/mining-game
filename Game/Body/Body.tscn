@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://wdqdiaflyxr4" path="res://Game/Body/Parts/Arms/Arms.gd" id="2_chk2l"]
 [ext_resource type="Script" uid="uid://bpq6nwccbcnty" path="res://Game/Body/Parts/Head.gd" id="2_utwiv"]
 [ext_resource type="Script" uid="uid://drdlm03h27jgw" path="res://Game/Body/Parts/Legs.gd" id="3_hxh7i"]
-[ext_resource type="Script" uid="uid://c5y0ubftaf3dk" path="res://Game/Body/Parts/Torso.gd" id="6_p01fd"]
+[ext_resource type="Script" uid="uid://c5y0ubftaf3dk" path="res://Game/Body/Parts/Torso/Torso.gd" id="6_p01fd"]
 
 [node name="Body" type="Node2D" unique_id=2032382010 node_paths=PackedStringArray("head", "arms", "legs", "torso")]
 script = ExtResource("1_pl6rm")

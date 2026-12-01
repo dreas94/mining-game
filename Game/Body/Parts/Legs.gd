@@ -38,15 +38,3 @@ func setup_body_part(id_string: String, texture_left: Texture2D, texture_right: 
 	leg_right.texture = texture_right
 	torso_connection_left = connection_left
 	torso_connection_right = connection_right
-
-
-func body_part_flip_h(value: bool) -> void:
-	if leg_right.flip_h == value:
-		return
-	if leg_left.flip_h == value:
-		return
-	
-	_body.torso.arm_connection_position_right.x *= -1
-	leg_right.flip_h = value
-	_body.torso.arm_connection_position_left.x *= -1
-	leg_left.flip_h = value

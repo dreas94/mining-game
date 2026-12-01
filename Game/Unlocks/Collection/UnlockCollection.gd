@@ -1,7 +1,7 @@
 #BodyPartCollection Autoload Script
 extends Node
 signal unlock_added(unlock_id: String)
-signal unlock_toggled(unlock_id: String, previous_unlock_id: String)
+signal unlock_toggled(unlock_id: String, previous_unlock_id: String, value: bool)
 signal unlock_removed(unlock_id: String)
 
 #Key = unlockId, data = is active?
@@ -19,19 +19,21 @@ func add_unlock(unlock_id: String, type: BodyPartConstants.TYPE) -> void:
 	unlock_added.emit(unlock_id)
 
 
-func toggle_unlock(unlock_id: String) -> void:
+func toggle_unlock(unlock_id: String, value: bool) -> void:
 	var previous_unlock_id: String = ""
-	for key: String in _unlocks:
-		if _unlocks[key].type != _unlocks[unlock_id].type:
-			continue
-		if not _unlocks[key].toggled:
-			continue
-		if unlock_id != key:
-			previous_unlock_id = key
-		break
+	if value:
+		for key: String in _unlocks:
+			if _unlocks[key].type != _unlocks[unlock_id].type:
+				continue
+			if not _unlocks[key].toggled:
+				continue
+			if unlock_id != key:
+				previous_unlock_id = key
+				_unlocks[previous_unlock_id].toggled = false
+			break
 	
-	_unlocks[unlock_id].toggled = true
-	unlock_toggled.emit(unlock_id, previous_unlock_id)
+	_unlocks[unlock_id].toggled = value
+	unlock_toggled.emit(unlock_id, previous_unlock_id, value)
 
 
 func remove_unlock(unlock_id: String) -> void:

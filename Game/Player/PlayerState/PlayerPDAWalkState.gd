@@ -13,9 +13,9 @@ func on_state_reactivated() -> void:
 func physics_process(delta: float) -> void:
 	var move_direction: float = pda.owner.move_direction
 	if move_direction > 0.0:
-		pda.owner.character_sprite.scale = Vector2(1.0, 1.0)
+		pda.owner.body.scale.x = 1.0
 	elif move_direction < 0.0:
-		pda.owner.character_sprite.scale = Vector2(-1.0, 1.0)
+		pda.owner.body.scale.x = -1.0
 	
 	
 	if Game.state.active_state is GameStateMines:

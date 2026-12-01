@@ -24,19 +24,15 @@ func _enabled() -> void:
 	visible = true
 	tile_map.enabled = true
 	mining_area.body_entered.connect(_on_body_entered_mining_area)
-	abandoned_house.player_entered.connect(_on_player_entered_abandoned_house)
-	abandoned_house.player_exited.connect(_on_player_exited_abandoned_house)
-	identity_house.player_entered.connect(_on_player_entered_identity_house)
-	identity_house.player_exited.connect(_on_player_exited_identity_house)
+	abandoned_house.toggle_building.connect(_on_toggle_abandoned_house)
+	identity_house.toggle_building.connect(_on_toggle_identity_house)
 
 
 func _disabled() -> void:
 	visible = false
 	mining_area.body_entered.disconnect(_on_body_entered_mining_area)
-	abandoned_house.player_entered.disconnect(_on_player_entered_abandoned_house)
-	abandoned_house.player_exited.disconnect(_on_player_exited_abandoned_house)
-	identity_house.player_entered.disconnect(_on_player_entered_identity_house)
-	identity_house.player_exited.disconnect(_on_player_exited_identity_house)
+	abandoned_house.toggle_building.disconnect(_on_toggle_abandoned_house)
+	identity_house.toggle_building.disconnect(_on_toggle_identity_house)
 	player.queue_free()
 	tile_map.enabled = false
 
@@ -50,25 +46,16 @@ func _on_body_entered_mining_area(body: Node2D) -> void:
 	Game.state.enter_state(GameStateMines.new())
 
 
-func _on_player_entered_abandoned_house() -> void:
-	if not visible:
-		return
-	Interface.upgrade_menu.enable()
+func _on_toggle_abandoned_house() -> void:
+	if Interface.upgrade_menu.visible:
+		Interface.upgrade_menu.disable()
+	else:
+		Interface.upgrade_menu.enable()
 
 
-func _on_player_exited_abandoned_house() -> void:
-	if not visible:
-		return
-	Interface.upgrade_menu.disable()
-
-
-func _on_player_entered_identity_house() -> void:
-	if not visible:
-		return
-	Interface.identity_menu.enable()
-
-
-func _on_player_exited_identity_house() -> void:
-	if not visible:
-		return
-	Interface.identity_menu.disable()
+func _on_toggle_identity_house() -> void:
+	if Interface.identity_menu.visible:
+		Interface.identity_menu.disable()
+	else:
+		Interface.identity_menu.enable()
+	

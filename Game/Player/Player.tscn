@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bwd7weq3u2ywv" path="res://Game/Player/Player.gd" id="1_4672b"]
 [ext_resource type="Texture2D" uid="uid://drjxkesrh35pn" path="res://Game/Player/Textures/Little Guy.png" id="2_65y41"]
+[ext_resource type="Material" uid="uid://dvdnygwk8g12t" path="res://Shader/Unshaded/Unshaded.tres" id="2_sfkwu"]
 [ext_resource type="Texture2D" uid="uid://xw3eujwvmnhc" path="res://Game/Player/Textures/Wisp.png" id="3_65y41"]
 [ext_resource type="PackedScene" uid="uid://d1hoesfdl604e" path="res://Content/VFX/SoulSmoke/SoulSmoke.tscn" id="3_o2hno"]
 [ext_resource type="PackedScene" uid="uid://dsr0f5ealpe4e" path="res://Content/VFX/LightSource/LightSource.tscn" id="5_kt3un"]
@@ -127,10 +128,12 @@ size = Vector2(8, 9)
 [sub_resource type="CircleShape2D" id="CircleShape2D_o2hno"]
 radius = 20.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1720014766 node_paths=PackedStringArray("animation_player", "wisp_sprite", "character_sprite", "camera", "ray_2d", "light", "body") groups=["Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=1720014766 node_paths=PackedStringArray("interaction_label", "animation_player", "wisp_sprite", "character_sprite", "camera", "ray_2d", "light", "body") groups=["Player"]]
 light_mask = 3
+texture_filter = 1
 collision_layer = 2
 script = ExtResource("1_4672b")
+interaction_label = NodePath("Label")
 animation_player = NodePath("AnimationPlayer")
 wisp_sprite = NodePath("Wisp")
 character_sprite = NodePath("Node2D")
@@ -153,6 +156,18 @@ offset_bottom = 107.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1403816815]
+visible = false
+light_mask = 0
+material = ExtResource("2_sfkwu")
+offset_left = -6.5
+offset_top = -33.0
+offset_right = 6.5
+offset_bottom = -14.0
+theme_type_variation = &"PlayerInfo"
+text = "E"
+horizontal_alignment = 1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=593672172]
 zoom = Vector2(5, 5)
@@ -227,3 +242,9 @@ shape = SubResource("CircleShape2D_o2hno")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=703933318]
 target_position = Vector2(0, 16)
+
+[node name="Control" type="Control" parent="." unique_id=483750691]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4

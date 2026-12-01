@@ -9,7 +9,3 @@ func _ready() -> void:
 	if not get_parent() is iBody:
 		return
 	_body = get_parent()
-
-
-func body_part_flip_h(_value: bool) -> void:
-	pass

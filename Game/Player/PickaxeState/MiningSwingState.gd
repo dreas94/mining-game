@@ -1,5 +1,5 @@
-class_name ArmPDASwingState
-extends BodyPartPDAState
+class_name MiningPDASwingState
+extends MiningPDAState
 var _tween: Tween
 var _local_position: Vector2
 var _tween_time: float = 0.5
@@ -34,7 +34,7 @@ func _stop_tween() -> void:
 
 
 func on_state_reactivated() -> void:
-	pda.pop_state_from_stack()
+	get_pda().pop_state_from_stack()
 
 
 func _start_tween() -> void:
@@ -42,15 +42,15 @@ func _start_tween() -> void:
 		_tween.stop()
 		_tween = null
 	
-	_tween = pda.owner.create_tween()
+	_tween = get_pda().get_owner().create_tween()
 	_tween.set_ease(Tween.EASE_IN_OUT)
 	_tween.set_trans(Tween.TRANS_LINEAR)
 	_tween.set_parallel()
-	_tween.tween_property(pda.owner.arm_right, "rotation_degrees", -120, _tween_time * 0.5).from(-25.0)
-	_tween.tween_property(pda.owner.arm_right, "rotation_degrees", -25, _tween_time * 0.5).from(-120.0).set_delay(_tween_time * 0.5)
-	_tween.tween_property(pda.owner.arm_right,"modulate", _final_color, _tween_time).from(_original_color)
+	_tween.tween_property(get_pda().get_owner().body.arms.arm_right, "rotation_degrees", -120, _tween_time * 0.5).from(-25.0)
+	_tween.tween_property(get_pda().get_owner().body.arms.arm_right, "rotation_degrees", -25, _tween_time * 0.5).from(-120.0).set_delay(_tween_time * 0.5)
+	_tween.tween_property(get_pda().get_owner().body.arms.arm_right,"modulate", _final_color, _tween_time).from(_original_color)
 	_tween.tween_callback(_attempt_to_mine_by_rid.bind(_local_position)).set_delay(_tween_time * 0.5)
-	_tween.tween_callback(pda.push_state_to_stack.bind(ArmsPDARecoveryState.new())).set_delay(_tween_time)
+	_tween.tween_callback(get_pda().push_state_to_stack.bind(MiningPDARecoveryState.new())).set_delay(_tween_time)
 
 
 func _attempt_to_mine_by_rid(local_position_to_mine: Vector2) -> void:

@@ -63,6 +63,7 @@ extends BodyPart
 	get():
 		return _head_connection_position
 
+
 var _torso_position: Vector2 = Vector2.ZERO
 var _arm_connection_position_left: Vector2 = Vector2.ZERO
 var _arm_connection_position_right: Vector2 = Vector2.ZERO
@@ -91,11 +92,3 @@ func setup_body_part(id_string: String, texture: Texture2D, head_position: Vecto
 	arm_connection_position_right = arm_position_right
 	legs_connection_position_left = leg_position_left
 	legs_connection_position_right = leg_position_right
-
-
-func body_part_flip_h(value: bool) -> void:
-	if torso_sprite.flip_h == value:
-		return
-	
-	torso_position.x *= -1
-	torso_sprite.flip_h = value

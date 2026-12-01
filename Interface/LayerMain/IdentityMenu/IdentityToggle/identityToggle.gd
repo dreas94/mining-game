@@ -14,7 +14,4 @@ func _init(parent: Control, btn_text: String, id_string: String) -> void:
 
 
 func _on_identity_button_toggled(toggled_on: bool) -> void:
-	if not toggled_on:
-		return
-	
-	BodyPartCollection.toggle_unlock(id)
+	BodyPartCollection.toggle_unlock(id, toggled_on)
