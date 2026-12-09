@@ -1,14 +1,31 @@
 class_name PlayerPDAWalkState
 extends PlayerPDAState
-
+var tween: Tween
 
 func on_state_pushed() -> void:
-	pda.owner.animation_player.play("Walk")
+	tween = get_pda().get_owner().create_tween()
+	tween.set_speed_scale(2.0)
+	tween.set_parallel()
+	tween.set_loops()
+	tween.tween_property(get_pda().get_owner().body, "position:y", -2.0, 0.5).from(0.0)
+	tween.tween_property(get_pda().get_owner().body,"rotation_degrees", 15, 1.0).from(-15)
+	tween.tween_property(get_pda().get_owner().body, "position:y", 0.0, 0.5).set_delay(0.5)
+	tween.tween_property(get_pda().get_owner().body, "position:y", -2.0, 0.5).set_delay(1.0).from(0.0)
+	tween.tween_property(get_pda().get_owner().body,"rotation_degrees", -15, 0.5).set_delay(1.0).from(15)
+	tween.tween_property(get_pda().get_owner().body, "position:y", 0.0, 0.5).set_delay(1.5)
 
 
-func on_state_reactivated() -> void:
-	pda.owner.animation_player.play("Walk")
-
+func pop_state_from_stack() -> void:
+	if tween == null:
+		super()
+		return
+	if not tween.is_running():
+		super()
+		return
+	tween.kill()
+	get_pda().get_owner().body.position.y = 0.0
+	get_pda().get_owner().body.rotation_degrees = 0.0
+	super()
 
 func physics_process(delta: float) -> void:
 	var move_direction: float = pda.owner.move_direction

@@ -18,7 +18,6 @@ abandoned_house = NodePath("AbandonedHouse")
 identity_house = NodePath("IdentityHouse")
 
 [node name="CanvasModulate2" type="CanvasModulate" parent="." unique_id=1408283903]
-visible = false
 color = Color(0.02, 0.02, 0.02, 1)
 
 [node name="ArrowSignHole" type="Sprite2D" parent="." unique_id=1037073051]

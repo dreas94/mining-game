@@ -2,14 +2,6 @@ class_name PlayerPDAIdleState
 extends PlayerPDAState
 
 
-func on_state_pushed() -> void:
-	pda.owner.animation_player.play("Idle")
-
-
-func on_state_reactivated() -> void:
-	pda.owner.animation_player.play("Idle")
-
-
 func physics_process(delta) -> void:
 	if pda.owner.move_direction != 0:
 		pda.push_state_to_stack(PlayerPDAWalkState.new())
