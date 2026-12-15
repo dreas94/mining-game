@@ -3,29 +3,21 @@ extends PlayerPDAState
 var tween: Tween
 
 func on_state_pushed() -> void:
-	tween = get_pda().get_owner().create_tween()
-	tween.set_speed_scale(2.0)
-	tween.set_parallel()
-	tween.set_loops()
-	tween.tween_property(get_pda().get_owner().body, "position:y", -2.0, 0.5).from(0.0)
-	tween.tween_property(get_pda().get_owner().body,"rotation_degrees", 15, 1.0).from(-15)
-	tween.tween_property(get_pda().get_owner().body, "position:y", 0.0, 0.5).set_delay(0.5)
-	tween.tween_property(get_pda().get_owner().body, "position:y", -2.0, 0.5).set_delay(1.0).from(0.0)
-	tween.tween_property(get_pda().get_owner().body,"rotation_degrees", -15, 0.5).set_delay(1.0).from(15)
-	tween.tween_property(get_pda().get_owner().body, "position:y", 0.0, 0.5).set_delay(1.5)
+	_start_walk_animation()
+
+
+func on_state_reactivated() -> void:
+	_start_walk_animation()
+
+
+func on_state_deactivated() -> void:
+	_stop_walk_animation()
 
 
 func pop_state_from_stack() -> void:
-	if tween == null:
-		super()
-		return
-	if not tween.is_running():
-		super()
-		return
-	tween.kill()
-	get_pda().get_owner().body.position.y = 0.0
-	get_pda().get_owner().body.rotation_degrees = 0.0
+	_stop_walk_animation()
 	super()
+
 
 func physics_process(delta: float) -> void:
 	var move_direction: float = pda.owner.move_direction
@@ -54,3 +46,38 @@ func physics_process(delta: float) -> void:
 		pda.owner.velocity.x = move_toward(velocity_x, speed * move_direction, acceleration * delta)
 	
 	super(delta)
+
+
+func _start_walk_animation() -> void:
+	tween = get_pda().get_owner().create_tween()
+	tween.set_speed_scale(2.0)
+	tween.set_parallel()
+	tween.set_loops()
+	tween.tween_property(get_pda().get_owner().body, "position:y", -2.0, 0.5).from(0.0)
+	tween.tween_property(get_pda().get_owner().body,"rotation_degrees", 15, 1.0).from(-15)
+	tween.tween_property(get_pda().get_owner().body, "position:y", 0.0, 0.5).set_delay(0.5)
+	tween.tween_callback(_play_footstep).set_delay(0.5)
+	tween.tween_property(get_pda().get_owner().body, "position:y", -2.0, 0.5).set_delay(1.0).from(0.0)
+	tween.tween_property(get_pda().get_owner().body,"rotation_degrees", -15, 0.5).set_delay(1.0).from(15)
+	tween.tween_property(get_pda().get_owner().body, "position:y", 0.0, 0.5).set_delay(1.5)
+	tween.tween_callback(_play_footstep).set_delay(1.5)
+
+
+func _stop_walk_animation() -> void:
+	if tween == null:
+		return
+	if not tween.is_running():
+		return
+	
+	var percentage: float = get_pda().get_owner().body.rotation_degrees * (1.0 / 15.0)
+	tween.kill()
+	tween = get_pda().get_owner().create_tween()
+	tween.set_speed_scale(4.0)
+	tween.set_parallel()
+	tween.tween_property(get_pda().get_owner().body,"rotation_degrees", 0, 1.0 * percentage)
+	tween.tween_property(get_pda().get_owner().body, "position:y", 0.0, 0.5 * percentage)
+
+
+func _play_footstep() -> void:
+	if pda.owner.is_on_floor():
+		App.sfx.play(DefaultSoundEffects.GRAVEL)

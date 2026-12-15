@@ -51,6 +51,19 @@ func _start_tween() -> void:
 
 func physics_process(_delta: float) -> void:
 	_handle_input()
+	
+	if not get_pda().get_owner().is_on_floor():
+		if _tween == null:
+			return
+		if not _tween.is_running():
+			return
+		
+		_stop_tween()
+	else:
+		if _tween != null:
+			return
+		
+		_start_tween()
 
 
 func _handle_input() -> void:

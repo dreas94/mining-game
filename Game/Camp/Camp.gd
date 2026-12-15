@@ -48,14 +48,18 @@ func _on_body_entered_mining_area(body: Node2D) -> void:
 
 func _on_toggle_abandoned_house() -> void:
 	if Interface.upgrade_menu.visible:
+		player.active.value = true
 		Interface.upgrade_menu.disable()
 	else:
+		player.active.value = false
 		Interface.upgrade_menu.enable()
 
 
 func _on_toggle_identity_house() -> void:
 	if Interface.identity_menu.visible:
+		player.active.value = true
 		Interface.identity_menu.disable()
 	else:
+		player.active.value = false
 		Interface.identity_menu.enable()
 	

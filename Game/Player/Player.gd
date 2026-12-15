@@ -18,7 +18,7 @@ signal mine_attempt_by_local_position(damage: int, local_position: Vector2)
 
 var _mining_pda: MiningPDA = MiningPDA.new(self)
 var _pda: PlayerPDA = PlayerPDA.new(self)
-var alive: BoolAttribute = BoolAttribute.new(true)
+var active: BoolAttribute = BoolAttribute.new(true)
 var last_tile_grid_pos_ray_casted: Vector2i = Vector2i.MAX
 var previous_move_direction: float = 0.0
 var move_direction: float = 1.0
@@ -80,13 +80,13 @@ func _ready() -> void:
 	light.scale_range = remap(Health.current, 0.0, Health.INITIAL, 0.0, 0.2)
 	
 	Health.current_changed.connect(_on_current_health_changed)
-	alive.changed.connect(_on_alive_changed)
+	active.changed.connect(_on_active_changed)
 	
 	_wisp_new_destination()
 
 
 func _physics_process(delta: float) -> void:
-	if alive.value == false:
+	if active.value == false:
 		return
 	
 	if previous_move_direction != move_direction:
@@ -115,21 +115,18 @@ func _input(event: InputEvent) -> void:
 		ray_2d.target_position = direction * 16.0
 
 
-func _play_footstep() -> void:
-	if is_on_floor():
-		App.sfx.play(DefaultSoundEffects.GRAVEL)
-
-
 func _on_current_health_changed(_previous: float, current: float) -> void:
 	light.base_scale = remap(current, 0.0, Health.INITIAL, 0.0, 0.5)
 	light.scale_range = remap(Health.current, 0.0, Health.INITIAL, 0.0, 0.2)
 
 
-func _on_alive_changed(current: bool, _previous: bool) -> void:
+func _on_active_changed(current: bool, _previous: bool) -> void:
 	if current == true:
+		_pda.push_state_to_stack(PlayerPDAIdleState.new())
+		_mining_pda.push_state_to_stack(MiningPDAIdleState.new())
 		return
 	_pda.clear_stack()
-	#_pickaxe_pda.clear_stack()
+	_mining_pda.clear_stack()
 
 
 func _handle_ray_cast() -> void:
