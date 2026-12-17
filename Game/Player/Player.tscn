@@ -183,6 +183,8 @@ position = Vector2(0, -11)
 texture = ExtResource("3_65y41")
 
 [node name="PointLight2D" parent="Wisp" unique_id=455104283 instance=ExtResource("5_kt3un")]
+scale_range = 0.2
+base_scale = 0.5
 
 [node name="Body" parent="." unique_id=2032382010 instance=ExtResource("7_65y41")]
 modulate = Color(0.05882353, 0.6627451, 0.18431373, 1)

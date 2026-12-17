@@ -17,4 +17,7 @@ func _update_movement(delta: float) -> void:
 	if pda.owner.is_on_floor():
 		return
 	
-	pda.owner.velocity.y += pda.owner.gravity * delta
+	if get_pda().get_owner().velocity.y < 0:
+		pda.owner.velocity.y += pda.owner.gravity * delta
+	else:
+		pda.owner.velocity.y += pda.owner.gravity * delta

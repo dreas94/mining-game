@@ -14,6 +14,7 @@ signal mine_attempt_by_local_position(damage: int, local_position: Vector2)
 @export var acceleration: float = 400.0
 @export var deacceleration: float = acceleration
 @export var gravity: float = 400.0
+@export var fall_gravity: float = 600.0
 @export var body: iBody
 
 var _mining_pda: MiningPDA = MiningPDA.new(self)
@@ -76,8 +77,8 @@ func _ready() -> void:
 	interaction_label.visible = false
 	_mining_pda.push_state_to_stack(MiningPDAIdleState.new())
 	_pda.push_state_to_stack(PlayerPDAIdleState.new())
-	light.base_scale = remap(Health.current, 0.0, Health.INITIAL, 0.0, 0.5)
-	light.scale_range = remap(Health.current, 0.0, Health.INITIAL, 0.0, 0.2)
+	light.base_scale = remap(Health.current, 0.0, Health.INITIAL, 0.0, 0.4)
+	light.scale_range = remap(Health.current, 0.0, Health.INITIAL, 0.0, 0.1)
 	
 	Health.current_changed.connect(_on_current_health_changed)
 	active.changed.connect(_on_active_changed)
@@ -91,7 +92,7 @@ func _physics_process(delta: float) -> void:
 	
 	if previous_move_direction != move_direction:
 		previous_move_direction = move_direction
-		
+	
 	move_direction = int(Input.is_action_pressed("move_right")) - int(Input.is_action_pressed("move_left"))
 	_handle_ray_cast()
 	_mining_pda.physics_update(delta)
@@ -116,7 +117,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_current_health_changed(_previous: float, current: float) -> void:
-	light.base_scale = remap(current, 0.0, Health.INITIAL, 0.0, 0.5)
+	light.base_scale = remap(current, 0.0, Health.INITIAL, 0.0, 0.4)
 	light.scale_range = remap(Health.current, 0.0, Health.INITIAL, 0.0, 0.2)
 
 
